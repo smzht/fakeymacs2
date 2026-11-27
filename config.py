@@ -6,7 +6,7 @@
 ##  Windows の操作を Emacs のキーバインドで行うための設定（Keyhac版）
 #########################################################################
 
-fakeymacs_version = "20261110_02"
+fakeymacs_version = "20261127_01"
 
 import time
 import os
@@ -1041,7 +1041,10 @@ def configure(keymap):
                                         print(f"       : text  : {getText()}")
                                         print("")
 
-                                    updateKeymap(True)
+                                    if keyhac_version == 1:
+                                        updateKeymap(True)
+                                    else:
+                                        keymap._updateFocusWindow()
                             except:
                                 pass
 
