@@ -6,7 +6,7 @@
 ##  Windows の操作を Emacs のキーバインドで行うための設定（Keyhac版）
 #########################################################################
 
-fakeymacs_version = "20261110_02"
+fakeymacs_version = "20261127_01"
 
 import time
 import os
@@ -50,7 +50,7 @@ except:
     from keyhac.actions import ChooserAction
     from keyhac.platform.base import Focus
     from keyhac.platform.win.window import WinWindow
-    from keyhac.platform.win.focus import WinFocusProvider
+    from keyhac.platform.win.focus import WinFocusProvider, NativeWindow
     from keyhac.platform.win.hook import WinInputHook
     from keyhac.ui.chooser import ChooserWindow, EventType
     from keyhac.ui.candidate_row import CandidateRow
@@ -1033,6 +1033,8 @@ def configure(keymap):
                             try:
                                 process_name = getProcessName()
                                 if process_name and name_change_app.match(process_name):
+                                    if keyhac_version == 2:
+                                        keymap.getWindow().window_title = NativeWindow(hwnd).get_text()
 
                                     if fc.debug:
                                         print("")
