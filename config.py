@@ -6,7 +6,7 @@
 ##  Windows の操作を Emacs のキーバインドで行うための設定（Keyhac版）
 #########################################################################
 
-fakeymacs_version = "20261130_01"
+fakeymacs_version = "20261212_01"
 
 import time
 import os
@@ -457,7 +457,7 @@ def configure(keymap):
     def targetRegexify(target):
         regex = "|".join([fnmatch.translate(app) for app in target if type(app) is str])
         if regex == "": regex = "(?!)" # 絶対にマッチしない正規表現
-        target1 = re.compile(regex)
+        target1 = re.compile(regex, re.IGNORECASE)
         target2 = [app for app in target if type(app) is list]
         return [target1, target2]
 
